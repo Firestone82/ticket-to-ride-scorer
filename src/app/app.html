@@ -1,0 +1,38 @@
+<app-score-header class="band" />
+
+<nav class="band" [attr.aria-label]="t().sections">
+  @for (name of sections; track name) {
+    <button type="button" [attr.aria-current]="section() === name ? 'true' : null" (click)="section.set(name)">
+      {{ t()[name] }}
+    </button>
+  }
+</nav>
+
+<main class="band">
+  @for (name of sections; track name) {
+    <section [class]="name" [class.current]="section() === name" [attr.aria-labelledby]="name + '-title'">
+      <h2 [id]="name + '-title'">{{ t()[name] }}</h2>
+      @switch (name) {
+        @case ('routes') {
+          <app-routes-panel />
+        }
+        @case ('tickets') {
+          <app-tickets-panel />
+        }
+        @case ('bonuses') {
+          <app-bonuses-panel />
+        }
+        @case ('results') {
+          <app-results-panel />
+        }
+      }
+    </section>
+  }
+</main>
+
+<footer class="band">
+  <button type="button" [disabled]="!store.canUndo()" (click)="store.undo()">{{ t().undo }}</button>
+  <button type="button" [class.confirming]="confirming()" [disabled]="store.isEmpty()" (click)="newGame()">
+    {{ confirming() ? t().confirmNewGame : t().newGame }}
+  </button>
+</footer>

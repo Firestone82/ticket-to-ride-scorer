@@ -1,0 +1,55 @@
+<div class="top">
+  <h1>{{ t().appTitle }}</h1>
+  <div class="languages" role="group" [attr.aria-label]="t().language">
+    @for (language of languages; track language) {
+      <button
+        type="button"
+        [attr.lang]="language"
+        [attr.aria-label]="language === 'cs' ? 'Čeština' : 'English'"
+        [attr.aria-pressed]="i18n.language() === language"
+        (click)="i18n.use(language)"
+      >
+        {{ language.toUpperCase() }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="players" role="group" [attr.aria-label]="t().player">
+  @for (chip of chips(); track chip.color) {
+    <button
+      type="button"
+      [style.background]="field(chip.color)"
+      [style.color]="'var(--' + chip.color + '-on)'"
+      [attr.aria-label]="chip.label"
+      [attr.aria-pressed]="store.active() === chip.color"
+      (click)="store.select(chip.color)"
+    >
+      {{ chip.score }}
+    </button>
+  }
+</div>
+
+<div class="sum">
+  <p aria-live="polite">
+    <span class="total">{{ points(store.score().total) }}</span>
+    <span class="unit">{{ i18n.plural('points', store.score().total) }}</span>
+  </p>
+  <dl>
+    @for (part of breakdown(); track part.label) {
+      <div>
+        <dt>{{ part.label }}</dt>
+        <dd>{{ points(part.value) }}</dd>
+      </div>
+    }
+  </dl>
+</div>
+
+<div class="wagons">
+  <div class="bar" aria-hidden="true">
+    @for (used of wagons(); track $index) {
+      <i [class.used]="used"></i>
+    }
+  </div>
+  <span>{{ i18n.plural('wagonsLeft', store.wagonsLeft()) }}</span>
+</div>

@@ -1,0 +1,62 @@
+:host {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding-block: 12px;
+}
+
+ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  gap: 10px;
+}
+
+.rank {
+  width: 28px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.player {
+  flex: 1;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 20px;
+}
+
+.total {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bar {
+  height: 10px;
+  margin-block: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+
+li .hint {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}

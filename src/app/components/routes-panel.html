@@ -1,0 +1,35 @@
+@for (row of rows; track row.length; let i = $index) {
+  @let count = store.player().routes[i];
+  <div class="row">
+    <button
+      type="button"
+      class="add"
+      [disabled]="row.length > store.wagonsLeft()"
+      [attr.aria-label]="
+        i18n.format('addRoute', { n: row.length }) + ', ' + row.points + ' ' + i18n.plural('points', row.points)
+      "
+      (click)="store.addRoute(i)"
+    >
+      <b>{{ row.length }}</b>
+      <span class="wagons">
+        @for (wagon of row.wagons; track wagon) {
+          <app-wagon />
+        }
+      </span>
+      <span class="points">
+        {{ row.points }} <small>{{ i18n.plural('points', row.points) }}</small>
+      </span>
+    </button>
+    @if (count) {
+      <span class="count">{{ count }}×</span>
+      <button
+        type="button"
+        class="remove"
+        [attr.aria-label]="i18n.format('removeRoute', { n: row.length })"
+        (click)="store.removeRoute(i)"
+      >
+        −
+      </button>
+    }
+  </div>
+}

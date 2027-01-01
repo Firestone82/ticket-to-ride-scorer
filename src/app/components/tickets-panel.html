@@ -1,0 +1,59 @@
+<div class="sides" role="group" [attr.aria-label]="t().addAs">
+  @for (side of sides(); track side.completed) {
+    <button
+      type="button"
+      [class.good]="side.completed"
+      [class.bad]="!side.completed"
+      [attr.aria-pressed]="addCompleted() === side.completed"
+      (click)="addCompleted.set(side.completed)"
+    >
+      {{ side.completed ? t().completed : t().failed }}
+      <small>{{ side.count }}× / {{ side.points }}</small>
+    </button>
+  }
+</div>
+
+<div class="values">
+  @for (value of values; track value) {
+    <button
+      type="button"
+      [class.long]="value >= 20"
+      [attr.aria-label]="i18n.format('ticketValue', { n: value })"
+      (click)="add(value)"
+    >
+      {{ value }}
+    </button>
+  }
+</div>
+
+<form (submit)="addOther($event, other)">
+  <label for="other-value">{{ t().otherValue }}</label>
+  <input #other id="other-value" type="number" inputmode="numeric" min="1" [max]="maxValue" step="1" required />
+  <button type="submit">{{ t().add }}</button>
+</form>
+
+@if (store.player().tickets.length) {
+  <ul>
+    @for (ticket of store.player().tickets; track $index) {
+      <li [class.good]="ticket.completed" [class.bad]="!ticket.completed">
+        <button
+          type="button"
+          class="toggle"
+          [attr.aria-label]="i18n.format(ticket.completed ? 'markFailed' : 'markCompleted', { n: ticket.points })"
+          (click)="store.toggleTicket($index)"
+        >
+          {{ points(ticket.completed ? ticket.points : -ticket.points, true) }}
+        </button>
+        <button
+          type="button"
+          class="remove"
+          [attr.aria-label]="i18n.format('removeTicket', { n: ticket.points })"
+          (click)="store.removeTicket($index)"
+        >
+          ×
+        </button>
+      </li>
+    }
+  </ul>
+}
+<p class="hint">{{ store.player().tickets.length ? t().toggleHint : t().noTickets }}</p>
