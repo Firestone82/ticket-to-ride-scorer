@@ -18,9 +18,12 @@ Score calculator for the board game Ticket to Ride: Europe. Tap in the routes, t
 
 ## Showcase
 
-| Routes | Tickets | Bonuses | Results |
-| --- | --- | --- | --- |
-| ![Routes](docs/screenshots/routes.png) | ![Tickets](docs/screenshots/tickets.png) | ![Bonuses](docs/screenshots/bonuses.png) | ![Results](docs/screenshots/results.png) |
+<p>
+  <img src="docs/screenshots/routes.png" alt="Routes" width="23%">
+  <img src="docs/screenshots/tickets.png" alt="Tickets" width="23%">
+  <img src="docs/screenshots/bonuses.png" alt="Bonuses" width="23%">
+  <img src="docs/screenshots/results.png" alt="Results" width="23%">
+</p>
 
 ![Desktop layout](docs/screenshots/desktop.png)
 
@@ -35,7 +38,7 @@ Score calculator for the board game Ticket to Ride: Europe. Tap in the routes, t
 - Longest route: 10 points, for every player tied for it
 - Ties: most completed tickets, then fewest stations used, then the longest route
 
-The rules live in [src/app/core/scoring.ts](src/app/core/scoring.ts), the texts in [src/app/core/i18n.ts](src/app/core/i18n.ts).
+The rules live in [src/app/core/scoring.ts](src/app/core/scoring.ts), the texts in [src/app/core/i18n.ts](src/app/core/i18n.ts). Every component has its own folder in [src/app/components](src/app/components), with the components it is made of inside.
 
 ## Requirements
 
