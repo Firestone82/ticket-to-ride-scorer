@@ -1,0 +1,21 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+app-route-row {
+  flex: 1 0 54px;
+  max-height: 84px;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  :host {
+    height: auto;
+  }
+}

@@ -1,0 +1,14 @@
+:host {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding-block: 12px;
+}
+
+ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

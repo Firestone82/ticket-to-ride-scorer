@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  display: flex;
+}
+
+button {
+  flex: 1 1 auto;
+  height: 46px;
+  border-bottom: 4px solid transparent;
+  color: var(--soft);
+
+  &[aria-current] {
+    border-color: var(--wagon);
+    color: var(--ink);
+    font-weight: 700;
+  }
+}
+
+/* The sections stand side by side there. */
+@media (min-width: 900px) {
+  :host {
+    display: none;
+  }
+}

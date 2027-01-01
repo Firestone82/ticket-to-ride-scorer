@@ -1,0 +1,14 @@
+<div role="group" [attr.aria-label]="t().player">
+  @for (chip of chips(); track chip.color) {
+    <button
+      type="button"
+      [style.background]="chip.field"
+      [style.color]="chip.text"
+      [attr.aria-label]="chip.label"
+      [attr.aria-pressed]="store.active() === chip.color"
+      (click)="store.select(chip.color)"
+    >
+      {{ chip.score }}
+    </button>
+  }
+</div>

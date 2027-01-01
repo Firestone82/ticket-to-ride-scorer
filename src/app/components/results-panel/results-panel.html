@@ -1,0 +1,10 @@
+@if (standings().length) {
+  <ol>
+    @for (standing of standings(); track standing.color) {
+      <li><app-result-row [standing]="standing" [best]="best()" /></li>
+    }
+  </ol>
+  <p class="hint">{{ t().tieHint }}</p>
+} @else {
+  <p class="hint">{{ t().noResults }}</p>
+}

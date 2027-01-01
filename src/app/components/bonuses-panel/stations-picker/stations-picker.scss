@@ -1,0 +1,40 @@
+:host {
+  display: grid;
+  gap: 8px;
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.stations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+button {
+  height: 72px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+
+  &[aria-pressed='true'] {
+    border-color: var(--field);
+    background: var(--field);
+    color: var(--on);
+
+    small {
+      color: inherit;
+    }
+  }
+}

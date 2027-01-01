@@ -1,0 +1,63 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.band {
+  padding-inline: max(16px, calc(50% - 300px));
+}
+
+app-score-header,
+app-section-nav,
+app-game-actions {
+  flex: none;
+}
+
+main {
+  flex: 1 1 0;
+  overflow-y: auto;
+}
+
+section {
+  display: none;
+
+  &.current {
+    display: block;
+  }
+}
+
+.routes.current {
+  height: 100%;
+}
+
+h2 {
+  display: none;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* With room to spare, everything stands side by side and the tabs go away. */
+@media (min-width: 900px) {
+  .band {
+    padding-inline: max(24px, calc(50% - 540px));
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 24px 56px;
+    padding-block: 24px;
+  }
+
+  section,
+  .routes.current {
+    display: block;
+    height: auto;
+  }
+
+  h2 {
+    display: block;
+  }
+}

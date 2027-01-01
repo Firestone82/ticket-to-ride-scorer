@@ -1,0 +1,51 @@
+:host {
+  display: grid;
+  gap: 8px;
+}
+
+.longest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding-inline: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 700;
+
+  span {
+    margin-right: auto;
+  }
+
+  i {
+    width: 52px;
+    height: 30px;
+    padding: 4px;
+    border-radius: 15px;
+    background: var(--soft);
+    transition: background 0.15s;
+
+    &::before {
+      display: block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+      content: '';
+      transition: translate 0.15s;
+    }
+  }
+
+  &[aria-checked='true'] {
+    border-color: var(--wagon);
+
+    i {
+      background: var(--wagon);
+
+      &::before {
+        translate: 22px;
+      }
+    }
+  }
+}

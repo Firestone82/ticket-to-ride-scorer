@@ -1,0 +1,22 @@
+div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+button {
+  height: 44px;
+  border: 2px solid #ffffff73;
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 700;
+
+  &[aria-pressed='true'] {
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 2px #161616;
+  }
+
+  &:focus-visible {
+    outline-color: var(--on);
+  }
+}

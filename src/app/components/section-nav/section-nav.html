@@ -1,0 +1,7 @@
+<nav [attr.aria-label]="t().sections">
+  @for (name of sections; track name) {
+    <button type="button" [attr.aria-current]="current() === name ? 'true' : null" (click)="current.set(name)">
+      {{ t()[name] }}
+    </button>
+  }
+</nav>

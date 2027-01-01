@@ -1,0 +1,6 @@
+<div aria-hidden="true">
+  @for (used of wagons(); track $index) {
+    <i [class.used]="used"></i>
+  }
+</div>
+<span>{{ i18n.plural('wagonsLeft', store.wagonsLeft()) }}</span>

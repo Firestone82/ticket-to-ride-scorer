@@ -1,0 +1,13 @@
+<div role="group" [attr.aria-label]="t().addAs">
+  @for (side of sides(); track side.completed) {
+    <button
+      type="button"
+      [class]="side.completed ? 'good' : 'bad'"
+      [attr.aria-pressed]="completed() === side.completed"
+      (click)="completed.set(side.completed)"
+    >
+      {{ side.completed ? t().completed : t().failed }}
+      <small>{{ side.count }}× / {{ side.points }}</small>
+    </button>
+  }
+</div>

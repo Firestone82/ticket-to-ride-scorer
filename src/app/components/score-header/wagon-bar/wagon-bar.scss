@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(45, minmax(0, 1fr));
+  gap: 1px;
+  height: 12px;
+}
+
+i {
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.28;
+
+  &.used {
+    opacity: 1;
+  }
+}
+
+span {
+  flex: none;
+}

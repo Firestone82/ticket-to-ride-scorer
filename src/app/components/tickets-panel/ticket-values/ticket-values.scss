@@ -1,0 +1,23 @@
+:host {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+button {
+  height: 48px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  font-size: 21px;
+  font-weight: 700;
+
+  &.long {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  &:active {
+    background: color-mix(in srgb, var(--wagon) 30%, transparent);
+    color: var(--ink);
+  }
+}

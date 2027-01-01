@@ -1,0 +1,10 @@
+@for (value of values; track value.points) {
+  <button
+    type="button"
+    [class.long]="value.long"
+    [attr.aria-label]="i18n.format('ticketValue', { n: value.points })"
+    (click)="picked.emit(value.points)"
+  >
+    {{ value.points }}
+  </button>
+}

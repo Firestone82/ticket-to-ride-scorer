@@ -1,0 +1,61 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px 44px;
+  align-items: center;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  text-align: left;
+
+  &:active:not(:disabled) {
+    background: color-mix(in srgb, var(--wagon) 18%, transparent);
+  }
+
+  b {
+    width: 20px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+}
+
+.wagons {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  color: var(--wagon);
+}
+
+app-wagon {
+  flex: 0 1 34px;
+}
+
+.points {
+  padding-right: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+small {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.count {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.remove {
+  height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 26px;
+  line-height: 1;
+}

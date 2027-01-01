@@ -1,0 +1,22 @@
+<button type="button" class="add" [disabled]="disabled()" [attr.aria-label]="addLabel()" (click)="add.emit()">
+  <b>{{ route().length }}</b>
+  <span class="wagons">
+    @for (wagon of wagons(); track wagon) {
+      <app-wagon />
+    }
+  </span>
+  <span class="points">
+    {{ route().points }} <small>{{ unit() }}</small>
+  </span>
+</button>
+@if (count()) {
+  <span class="count">{{ count() }}×</span>
+  <button
+    type="button"
+    class="remove"
+    [attr.aria-label]="i18n.format('removeRoute', { n: route().length })"
+    (click)="remove.emit()"
+  >
+    −
+  </button>
+}

@@ -1,0 +1,5 @@
+<form (submit)="submit($event, other)">
+  <label for="other-value">{{ t().otherValue }}</label>
+  <input #other id="other-value" type="number" inputmode="numeric" min="1" [max]="maxValue" step="1" required />
+  <button type="submit">{{ t().add }}</button>
+</form>

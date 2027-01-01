@@ -1,0 +1,22 @@
+<ul>
+  @for (ticket of tickets(); track $index) {
+    <li [class]="ticket.completed ? 'good' : 'bad'">
+      <button
+        type="button"
+        class="toggle"
+        [attr.aria-label]="i18n.format(ticket.completed ? 'markFailed' : 'markCompleted', { n: ticket.points })"
+        (click)="toggled.emit($index)"
+      >
+        {{ points(ticket.completed ? ticket.points : -ticket.points, true) }}
+      </button>
+      <button
+        type="button"
+        class="remove"
+        [attr.aria-label]="i18n.format('removeTicket', { n: ticket.points })"
+        (click)="removed.emit($index)"
+      >
+        ×
+      </button>
+    </li>
+  }
+</ul>

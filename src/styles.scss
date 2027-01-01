@@ -1,0 +1,122 @@
+@import '@fontsource/barlow-semi-condensed/latin-500.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+@import '@fontsource/barlow-semi-condensed/latin-ext-500.css';
+@import '@fontsource/barlow-semi-condensed/latin-ext-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-ext-700.css';
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #151515);
+  --ink: light-dark(#161616, #f3f3f3);
+  --soft: light-dark(#5c5c5c, #b0b0b0);
+  --line: light-dark(#dcdcdc, #3a3a3a);
+  --good: light-dark(#1c7040, #58b981);
+  --bad: light-dark(#b5202c, #ee6a72);
+
+  /* Player colours: the field, the text on it, and the tone used for wagons on the page. */
+  --blue: #1b4f9e;
+  --red: #b5202c;
+  --green: #1c7040;
+  --yellow: #f5bd0a;
+  --black: #222;
+  --blue-on: #fff;
+  --red-on: #fff;
+  --green-on: #fff;
+  --yellow-on: #161616;
+  --black-on: #fff;
+  --blue-wagon: light-dark(#1b4f9e, #6fa0ea);
+  --red-wagon: light-dark(#b5202c, #ee6a72);
+  --green-wagon: light-dark(#1c7040, #58b981);
+  --yellow-wagon: light-dark(#d99f00, #f5bd0a);
+  --black-wagon: light-dark(#222, #a3a3a3);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    600 17px/1.3 'Barlow Semi Condensed',
+    'Arial Narrow',
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hint {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Gains and losses set the tone that the element then uses as it likes. */
+.good {
+  --tone: var(--good);
+}
+
+.bad {
+  --tone: var(--bad);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

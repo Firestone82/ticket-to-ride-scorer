@@ -1,0 +1,27 @@
+div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+button {
+  padding: 6px 8px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+
+  &[aria-pressed='true'] {
+    border-color: var(--tone);
+    background: var(--tone);
+    color: var(--bg);
+
+    small {
+      color: inherit;
+    }
+  }
+}

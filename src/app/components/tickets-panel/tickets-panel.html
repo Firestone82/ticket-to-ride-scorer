@@ -1,0 +1,13 @@
+<app-ticket-side-switch [tickets]="store.player().tickets" [(completed)]="addCompleted" />
+<app-ticket-values (picked)="add($event)" />
+<app-ticket-other-value (picked)="add($event)" />
+@if (store.player().tickets.length) {
+  <app-ticket-list
+    [tickets]="store.player().tickets"
+    (toggled)="store.toggleTicket($event)"
+    (removed)="store.removeTicket($event)"
+  />
+  <p class="hint">{{ t().toggleHint }}</p>
+} @else {
+  <p class="hint">{{ t().noTickets }}</p>
+}

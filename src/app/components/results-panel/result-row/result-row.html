@@ -1,0 +1,19 @@
+@let score = standing().score;
+<span class="rank">{{ standing().rank }}.</span>
+<div class="player">
+  <div class="line">
+    <b>{{ t().colors[standing().color] }}</b>
+    <b class="total">{{ points(score.total) }}</b>
+  </div>
+  <div class="bar" aria-hidden="true">
+    <i [style.width.%]="width()" [style.background]="barColor()"></i>
+  </div>
+  <p class="hint">
+    <span>{{ t().routes }} {{ points(score.routes) }}</span>
+    <span>{{ t().tickets }} {{ points(score.tickets, true) }}</span>
+    <span>{{ t().stations }} {{ points(score.stations, true) }}</span>
+    @if (score.longestRoute) {
+      <span>{{ t().longestRoute }} {{ points(score.longestRoute, true) }}</span>
+    }
+  </p>
+</div>

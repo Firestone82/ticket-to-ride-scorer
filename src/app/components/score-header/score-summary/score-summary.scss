@@ -1,0 +1,40 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 10px 8px;
+}
+
+p {
+  flex: none;
+}
+
+.total {
+  font-size: clamp(60px, 18vw, 92px);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.unit {
+  margin-left: 6px;
+  font-size: 22px;
+}
+
+dl {
+  flex: 0 1 190px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+}

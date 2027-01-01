@@ -1,0 +1,32 @@
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+}
+
+button {
+  height: 44px;
+}
+
+.toggle {
+  flex: 1;
+  padding-left: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.remove {
+  width: 44px;
+  font-size: 24px;
+}

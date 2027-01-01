@@ -1,0 +1,12 @@
+<p aria-live="polite">
+  <span class="total">{{ points(store.score().total) }}</span>
+  <span class="unit">{{ i18n.plural('points', store.score().total) }}</span>
+</p>
+<dl>
+  @for (part of breakdown(); track part.label) {
+    <div>
+      <dt>{{ part.label }}</dt>
+      <dd>{{ points(part.value) }}</dd>
+    </div>
+  }
+</dl>

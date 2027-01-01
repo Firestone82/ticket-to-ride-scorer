@@ -1,12 +1,5 @@
 <app-score-header class="band" />
-
-<nav class="band" [attr.aria-label]="t().sections">
-  @for (name of sections; track name) {
-    <button type="button" [attr.aria-current]="section() === name ? 'true' : null" (click)="section.set(name)">
-      {{ t()[name] }}
-    </button>
-  }
-</nav>
+<app-section-nav class="band" [(current)]="section" />
 
 <main class="band">
   @for (name of sections; track name) {
@@ -30,9 +23,4 @@
   }
 </main>
 
-<footer class="band">
-  <button type="button" [disabled]="!store.canUndo()" (click)="store.undo()">{{ t().undo }}</button>
-  <button type="button" [class.confirming]="confirming()" [disabled]="store.isEmpty()" (click)="newGame()">
-    {{ confirming() ? t().confirmNewGame : t().newGame }}
-  </button>
-</footer>
+<app-game-actions class="band" (cleared)="section.set('routes')" />
