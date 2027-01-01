@@ -10,43 +10,64 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 h1 {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.2;
+  flex: none;
+  font-size: 19px;
+  font-weight: 700;
 }
 
-/* The button covers the title too, for a target that is easy to hit. */
-.title {
-  position: relative;
+button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding-inline: 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-size: 17px;
+  white-space: nowrap;
 
-  button {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.2;
+  &:focus-visible {
+    outline-color: var(--on);
+  }
+}
 
-    &::after {
-      position: absolute;
-      inset: -4px -10px -2px;
-      content: '';
-    }
+svg {
+  flex: none;
+  width: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
 
-    &:focus-visible {
-      outline-color: var(--on);
-    }
+.version {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The longest version names have to fit beside the title on a small phone. */
+@media (max-width: 380px) {
+  .title {
+    gap: 6px;
   }
 
-  svg {
-    width: 12px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
+  h1 {
+    font-size: 17px;
+  }
+
+  button {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 15px;
   }
 }

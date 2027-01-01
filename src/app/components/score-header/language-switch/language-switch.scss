@@ -3,7 +3,7 @@ div {
 }
 
 button {
-  width: 44px;
+  width: 38px;
   height: 40px;
   opacity: 0.75;
 
@@ -16,5 +16,11 @@ button {
 
   &:focus-visible {
     outline-color: var(--on);
+  }
+}
+
+@media (max-width: 380px) {
+  button {
+    width: 34px;
   }
 }
