@@ -59,6 +59,7 @@ interface Messages {
   tieStations: string;
   tieLongestRoute: string;
   undo: string;
+  redo: string;
   newGame: string;
   version: string;
   versions: Record<Version, string>;
@@ -120,6 +121,7 @@ const EN: Messages = {
   tieStations: 'fewer stations used',
   tieLongestRoute: 'the longest route',
   undo: 'Undo',
+  redo: 'Redo',
   newGame: 'New game',
   version: 'Version',
   versions: {
@@ -194,6 +196,7 @@ const CS: Messages = {
   tieStations: 'méně použitých stanic',
   tieLongestRoute: 'nejdelší trasa',
   undo: 'Zpět',
+  redo: 'Znovu',
   newGame: 'Nová hra',
   version: 'Verze',
   versions: {

@@ -96,6 +96,36 @@ describe('GameStore', () => {
     expect(store.canUndo()).toBe(false);
   });
 
+  it('redoes what was undone, until something else changes', () => {
+    const store = create();
+    expect(store.canRedo()).toBe(false);
+    store.addRoute(4);
+    store.select('red');
+    store.addRoute(6);
+    store.undo();
+    store.undo();
+    store.redo();
+    expect(store.scores().blue.routes).toBe(7);
+    expect(store.canRedo()).toBe(true);
+    store.redo();
+    expect([store.active(), store.score().routes, store.canRedo()]).toEqual(['red', 15, false]);
+    store.undo();
+    expect(store.score().routes).toBe(0);
+    store.addRoute(1);
+    expect(store.canRedo()).toBe(false);
+    store.redo();
+    expect(store.score().routes).toBe(1);
+  });
+
+  it('redoes a new game', () => {
+    const store = create();
+    store.addRoute(4);
+    store.start('usa');
+    store.undo();
+    store.redo();
+    expect([store.version(), store.isEmpty()]).toEqual(['usa', true]);
+  });
+
   it('remembers the game and its version between visits', () => {
     const store = create();
     store.start('custom', { wagons: 35, stations: 1, longestRoute: 0, mostTickets: 5 });

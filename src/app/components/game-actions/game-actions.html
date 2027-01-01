@@ -1,2 +1,5 @@
-<button type="button" [disabled]="!store.canUndo()" (click)="store.undo()">{{ t().undo }}</button>
+<div class="history">
+  <button type="button" [disabled]="!store.canUndo()" (click)="store.undo()">{{ t().undo }}</button>
+  <button type="button" [disabled]="!store.canRedo()" (click)="store.redo()">{{ t().redo }}</button>
+</div>
 <button type="button" (click)="newGame.emit()">{{ t().newGame }}</button>

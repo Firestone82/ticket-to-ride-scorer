@@ -13,7 +13,7 @@ Score calculator for the Ticket to Ride board games. Pick the version you play, 
 - **Tickets:** completed tickets add their value, the others subtract it. The values of the version are one tap away, and any other value can be typed in
 - **Bonuses:** points for stations left, the longest route, which several tied players can share, and the most completed tickets, worked out from the tickets entered
 - **Results:** ranking with a breakdown for each player and the official tie-breaks
-- Five player colours, undo, and a game that survives closing the page
+- Five player colours, undo and redo, and a game that survives closing the page
 - English and Czech, light and dark mode, phone and desktop layout
 - Runs entirely in the browser; no data leaves your device
 

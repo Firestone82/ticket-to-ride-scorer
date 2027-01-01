@@ -111,6 +111,8 @@ describe('App', () => {
     expect(total()).toBe('0');
     await click('Undo');
     expect(total()).toBe('16');
+    await click('Redo');
+    expect(total()).toBe('0');
   });
 
   it('adds tickets as completed again for the next player', async () => {
@@ -126,7 +128,7 @@ describe('App', () => {
 
   it('switches to Czech', async () => {
     await click('Čeština');
-    expect(page.querySelector('h1')?.textContent).toBe('Počítadlo Ticket to Ride');
+    expect(document.title).toBe('Počítadlo Ticket to Ride');
     await click('Přidat trať délky 1, 1 bod');
     expect(page.querySelector('.unit')?.textContent).toBe('bodů');
   });

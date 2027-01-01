@@ -23,6 +23,8 @@ export class GameStore {
   private readonly state = signal<GameState>(this.saved ?? newGame('europe', DEFAULT_CUSTOM_RULES));
   private readonly starts = signal(0);
   private readonly history = signal<readonly GameState[]>([]);
+  /** What was undone, the next one to bring back last. */
+  private readonly undone = signal<readonly GameState[]>([]);
 
   /** Nothing was saved yet, so the version has not been picked either. */
   readonly isFirstVisit = !this.saved;
@@ -42,6 +44,7 @@ export class GameStore {
   readonly wagonsLeft = computed(() => this.rules().wagons - wagonsUsed(this.player()));
   readonly standings = computed(() => standings(this.players(), this.rules()));
   readonly canUndo = computed(() => this.history().length > 0);
+  readonly canRedo = computed(() => this.undone().length > 0);
   readonly isEmpty = computed(() => !PLAYER_COLORS.some((color) => hasEntries(this.players()[color])));
 
   constructor() {
@@ -109,8 +112,18 @@ export class GameStore {
   undo(): void {
     const previous = this.history().at(-1);
     if (previous) {
+      this.undone.update((undone) => [...undone, this.state()]);
       this.history.update((history) => history.slice(0, -1));
       this.state.set(previous);
+    }
+  }
+
+  redo(): void {
+    const next = this.undone().at(-1);
+    if (next) {
+      this.history.update((history) => [...history, this.state()]);
+      this.undone.update((undone) => undone.slice(0, -1));
+      this.state.set(next);
     }
   }
 
@@ -123,7 +136,9 @@ export class GameStore {
     this.commit({ ...this.state(), players: { ...players, [active]: { ...players[active], ...changes } } });
   }
 
+  /** A new change leaves nothing to redo. */
   private commit(next: GameState): void {
+    this.undone.set([]);
     this.history.update((history) => [...history, this.state()].slice(-HISTORY_LIMIT));
     this.state.set(next);
   }

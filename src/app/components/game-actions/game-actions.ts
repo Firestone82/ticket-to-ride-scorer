@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, output } from '@angular/cor
 import { GameStore } from '../../core/game-store';
 import { I18n } from '../../core/i18n';
 
-/** Undo and New game. */
+/** Undo, Redo and New game. */
 @Component({
   selector: 'app-game-actions',
   changeDetection: ChangeDetectionStrategy.OnPush,
