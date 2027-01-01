@@ -1,0 +1,51 @@
+dialog {
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+
+  &::backdrop {
+    background: #0009;
+  }
+}
+
+/* The list scrolls, so that the buttons stay in sight. */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.options {
+  flex: 0 1 auto;
+  overflow-y: auto;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+
+  button {
+    flex: 1;
+    height: 48px;
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+  }
+
+  .start {
+    flex: 2;
+    background: var(--ink);
+    color: var(--bg);
+  }
+}

@@ -1,0 +1,18 @@
+@for (field of fields; track field.key) {
+  <div>
+    <label [for]="'custom-' + field.key">{{ t().customRules[field.key] }}</label>
+    <input
+      #input
+      [id]="'custom-' + field.key"
+      type="number"
+      inputmode="numeric"
+      step="1"
+      required
+      [min]="field.min"
+      [max]="field.max"
+      [value]="rules()[field.key]"
+      (change)="change(field.key, input.valueAsNumber)"
+    />
+  </div>
+}
+<p class="hint">{{ t().customHint }}</p>

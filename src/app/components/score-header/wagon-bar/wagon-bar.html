@@ -1,4 +1,4 @@
-<div aria-hidden="true">
+<div aria-hidden="true" [style.--wagons]="wagons().length">
   @for (used of wagons(); track $index) {
     <i [class.used]="used"></i>
   }

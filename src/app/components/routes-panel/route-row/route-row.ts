@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { I18n } from '../../../core/i18n';
-import { RouteLength } from '../../../core/scoring';
 import { Wagon } from './wagon/wagon';
 
 /** A route length drawn as wagons: tap it to claim a route, the minus takes one back. */
@@ -12,7 +11,7 @@ import { Wagon } from './wagon/wagon';
   styleUrl: './route-row.scss',
 })
 export class RouteRow {
-  readonly route = input.required<RouteLength>();
+  readonly route = input.required<{ length: number; points: number }>();
   readonly count = input.required<number>();
   /** Not enough wagons left for another route of this length. */
   readonly disabled = input(false);

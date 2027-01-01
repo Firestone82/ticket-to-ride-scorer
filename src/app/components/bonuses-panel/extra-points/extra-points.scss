@@ -1,0 +1,22 @@
+:host {
+  display: grid;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+input {
+  width: 110px;
+  height: 48px;
+  padding-inline: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}

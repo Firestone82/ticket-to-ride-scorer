@@ -1,5 +1,12 @@
 <div class="top">
-  <h1>{{ t().appTitle }}</h1>
+  <div class="title">
+    <h1>{{ t().appTitle }}</h1>
+    <button type="button" (click)="versionClick.emit()">
+      <span class="visually-hidden">{{ t().version }}:</span>
+      {{ t().versions[store.version()] }}
+      <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+    </button>
+  </div>
   <app-language-switch />
 </div>
 <app-player-picker />

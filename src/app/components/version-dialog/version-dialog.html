@@ -1,0 +1,20 @@
+<dialog #dialog aria-labelledby="version-title">
+  <form (submit)="start($event)">
+    <h2 id="version-title">{{ t().chooseVersion }}</h2>
+    <div class="options">
+      @for (version of versions; track version) {
+        <app-version-option [version]="version" [selected]="selected() === version" (picked)="selected.set(version)" />
+      }
+      @if (selected() === 'custom') {
+        <app-custom-rules-form [(rules)]="custom" />
+      }
+    </div>
+    @if (!store.isEmpty()) {
+      <p class="hint">{{ t().clearsGame }}</p>
+    }
+    <div class="actions">
+      <button type="button" (click)="close()">{{ t().cancel }}</button>
+      <button type="submit" class="start">{{ t().start }}</button>
+    </div>
+  </form>
+</dialog>

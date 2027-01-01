@@ -1,4 +1,2 @@
 <button type="button" [disabled]="!store.canUndo()" (click)="store.undo()">{{ t().undo }}</button>
-<button type="button" [class.confirming]="confirming()" [disabled]="store.isEmpty()" (click)="newGame()">
-  {{ confirming() ? t().confirmNewGame : t().newGame }}
-</button>
+<button type="button" (click)="newGame.emit()">{{ t().newGame }}</button>

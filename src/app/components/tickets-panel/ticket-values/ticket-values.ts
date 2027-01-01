@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
+import { GameStore } from '../../../core/game-store';
 import { I18n } from '../../../core/i18n';
-import { LONG_TICKET_VALUES, REGULAR_TICKET_VALUES } from '../../../core/scoring';
 
-/** The ticket values of the base game, long routes in the inverse colours. */
+/** The ticket values of the version, long routes in the inverse colours. */
 @Component({
   selector: 'app-ticket-values',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,8 +13,9 @@ export class TicketValues {
   readonly picked = output<number>();
 
   protected readonly i18n = inject(I18n);
-  protected readonly values = [
-    ...REGULAR_TICKET_VALUES.map((points) => ({ points, long: false })),
-    ...LONG_TICKET_VALUES.map((points) => ({ points, long: true })),
-  ];
+  private readonly rules = inject(GameStore).rules;
+  protected readonly values = computed(() => [
+    ...this.rules().ticketValues.map((points) => ({ points, long: false })),
+    ...this.rules().longTicketValues.map((points) => ({ points, long: true })),
+  ]);
 }

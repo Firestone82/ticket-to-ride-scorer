@@ -4,7 +4,7 @@
       <li><app-result-row [standing]="standing" [best]="best()" /></li>
     }
   </ol>
-  <p class="hint">{{ t().tieHint }}</p>
+  <p class="hint">{{ tieHint() }}</p>
 } @else {
   <p class="hint">{{ t().noResults }}</p>
 }

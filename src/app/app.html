@@ -1,7 +1,7 @@
-<app-score-header class="band" />
+<app-score-header class="band" (versionClick)="versionDialog.open()" />
 <app-section-nav class="band" [(current)]="section" />
 
-<main class="band">
+<main #main class="band">
   @for (name of sections; track name) {
     <section [class]="name" [class.current]="section() === name" [attr.aria-labelledby]="name + '-title'">
       <h2 [id]="name + '-title'">{{ t()[name] }}</h2>
@@ -23,4 +23,5 @@
   }
 </main>
 
-<app-game-actions class="band" (cleared)="section.set('routes')" />
+<app-game-actions class="band" (newGame)="versionDialog.open()" />
+<app-version-dialog #versionDialog (started)="section.set('routes')" />

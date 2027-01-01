@@ -1,0 +1,7 @@
+<label>
+  <input type="radio" name="version" [value]="version()" [checked]="selected()" (change)="picked.emit()" />
+  <span>
+    {{ t().versions[version()] }}
+    <small>{{ info() }}</small>
+  </span>
+</label>

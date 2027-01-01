@@ -1,6 +1,6 @@
 <h3 id="stations-title">{{ t().stationsLeft }}</h3>
 <div class="stations" role="group" aria-labelledby="stations-title">
-  @for (option of options; track option.count) {
+  @for (option of options(); track option.count) {
     <button type="button" [attr.aria-pressed]="count() === option.count" (click)="picked.emit(option.count)">
       {{ option.count }}
       <small>+{{ option.points }}</small>

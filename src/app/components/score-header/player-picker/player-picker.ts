@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { formatPoints } from '../../../core/format';
 import { GameStore } from '../../../core/game-store';
 import { I18n } from '../../../core/i18n';
-import { hasEntries, PLAYER_COLORS, scoreOf } from '../../../core/scoring';
+import { hasEntries, PLAYER_COLORS } from '../../../core/scoring';
 
 /** One button per player colour, showing their total. */
 @Component({
@@ -19,7 +19,7 @@ export class PlayerPicker {
   protected readonly chips = computed(() =>
     PLAYER_COLORS.map((color) => {
       const player = this.store.players()[color];
-      const total = scoreOf(player).total;
+      const total = this.store.scores()[color].total;
       const score = hasEntries(player) ? formatPoints(total) : '–';
       const spoken = hasEntries(player) ? `${score} ${this.i18n.plural('points', total)}` : this.t().notPlaying;
       return {

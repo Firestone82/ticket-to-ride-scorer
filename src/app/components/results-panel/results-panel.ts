@@ -12,7 +12,17 @@ import { ResultRow } from './result-row/result-row';
   styleUrl: './results-panel.scss',
 })
 export class ResultsPanel {
-  protected readonly t = inject(I18n).t;
-  protected readonly standings = inject(GameStore).standings;
+  private readonly store = inject(GameStore);
+  private readonly i18n = inject(I18n);
+  protected readonly t = this.i18n.t;
+  protected readonly standings = this.store.standings;
   protected readonly best = computed(() => Math.max(1, ...this.standings().map((s) => s.score.total)));
+
+  /** The tie-breaks in their order, without those the version does not have. */
+  protected readonly tieHint = computed(() => {
+    const { tieTickets, tieStations, tieLongestRoute } = this.t();
+    const rules = this.store.rules();
+    const order = [tieTickets, rules.stations && tieStations, rules.longestRoute && tieLongestRoute];
+    return this.i18n.format('ties', { rules: order.filter(Boolean).join(', ') });
+  });
 }

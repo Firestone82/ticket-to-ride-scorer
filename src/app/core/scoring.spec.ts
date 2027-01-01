@@ -1,100 +1,141 @@
 import {
   emptyPlayer,
   hasEntries,
-  PLAYER_COLORS,
+  mostTicketsHolders,
+  perPlayer,
   Players,
   PlayerState,
-  scoreOf,
+  ROUTE_POINTS,
+  scoresOf,
   standings,
-  wagonsLeft,
+  Ticket,
+  wagonsUsed,
 } from './scoring';
+import { DEFAULT_CUSTOM_RULES, rulesOf, Version } from './versions';
 
-const player = (changes: Partial<PlayerState> = {}): PlayerState => ({ ...emptyPlayer(), ...changes });
-
-const game = (changes: Partial<Players>): Players =>
-  ({ ...Object.fromEntries(PLAYER_COLORS.map((c) => [c, emptyPlayer()])), ...changes }) as Players;
+/** Routes are given by length: { 6: 1, 8: 1 } is one route of six and one of eight. */
+const player = (routes: Record<number, number> = {}, changes: Partial<PlayerState> = {}): PlayerState => ({
+  ...emptyPlayer(),
+  routes: ROUTE_POINTS.map((_, i) => routes[i + 1] ?? 0),
+  ...changes,
+});
+const game = (changes: Partial<Players>): Players => ({ ...perPlayer(emptyPlayer), ...changes });
+const rules = (version: Version) => rulesOf(version, DEFAULT_CUSTOM_RULES);
+const blue = (state: PlayerState, version: Version = 'europe') => scoresOf(game({ blue: state }), rules(version)).blue;
+const done = (...points: number[]): Ticket[] => points.map((p) => ({ points: p, completed: true }));
+const failed = (...points: number[]): Ticket[] => points.map((p) => ({ points: p, completed: false }));
 
 describe('scoring', () => {
   it('scores every route length by the scoring table', () => {
-    const points = [0, 1, 2, 3, 4, 5].map(
-      (i) => scoreOf(player({ routes: emptyPlayer().routes.map((_, j) => (i === j ? 1 : 0)) })).routes,
-    );
-    expect(points).toEqual([1, 2, 4, 7, 15, 21]);
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map((length) => blue(player({ [length]: 1 })).routes)).toEqual([
+      1, 2, 4, 7, 10, 15, 18, 21, 27,
+    ]);
   });
 
-  it('counts the wagons left', () => {
-    expect(wagonsLeft(player())).toBe(45);
-    expect(wagonsLeft(player({ routes: [1, 1, 1, 1, 1, 1] }))).toBe(21);
+  it('counts the wagons on the board', () => {
+    expect(wagonsUsed(player({ 1: 2, 4: 1, 9: 1 }))).toBe(15);
   });
 
   it('adds completed tickets and subtracts the others', () => {
-    const tickets = [
-      { points: 21, completed: true },
-      { points: 8, completed: true },
-      { points: 12, completed: false },
-    ];
-    expect(scoreOf(player({ tickets })).tickets).toBe(17);
+    expect(blue(player({}, { tickets: [...done(21, 8), ...failed(12)] })).tickets).toBe(17);
   });
 
-  it('adds 4 points per station left and 10 for the longest route', () => {
-    const score = scoreOf(player({ routes: [0, 0, 0, 0, 1, 1], stationsLeft: 2, longestRoute: true }));
-    expect(score).toEqual({ routes: 36, tickets: 0, stations: 8, longestRoute: 10, total: 54 });
+  it('adds 4 points per station left and 10 for the longest route in Europe', () => {
+    expect(blue(player({ 6: 1, 8: 1 }, { stationsUsed: 1, longestRoute: true }))).toEqual({
+      routes: 36,
+      tickets: 0,
+      stations: 8,
+      longestRoute: 10,
+      mostTickets: 0,
+      extraPoints: 0,
+      total: 54,
+    });
   });
 
   it('can end below zero', () => {
-    expect(scoreOf(player({ stationsLeft: 0, tickets: [{ points: 20, completed: false }] })).total).toBe(-20);
+    expect(blue(player({}, { stationsUsed: 3, tickets: failed(20) })).total).toBe(-20);
+  });
+});
+
+describe('versions', () => {
+  const state = player({ 5: 2 }, { tickets: done(10), longestRoute: true });
+
+  it.each<[Version, number, number, number]>([
+    ['europe', 12, 10, 0],
+    ['usa', 0, 10, 0],
+    ['usa1910', 0, 0, 15],
+    ['usaMega', 0, 10, 15],
+    ['nordic', 0, 0, 10],
+    ['switzerland', 0, 10, 0],
+  ])('%s gives its own bonuses', (version, stations, longestRoute, mostTickets) => {
+    expect(blue(state, version)).toMatchObject({ stations, longestRoute, mostTickets, routes: 20, tickets: 10 });
+  });
+
+  it('knows the wagons and route lengths of each map', () => {
+    expect(rules('europe')).toMatchObject({ wagons: 45, lengths: [1, 2, 3, 4, 6, 8] });
+    expect(rules('usa')).toMatchObject({ wagons: 45, lengths: [1, 2, 3, 4, 5, 6] });
+    expect(rules('nordic')).toMatchObject({ wagons: 40, lengths: [1, 2, 3, 4, 5, 6, 9] });
+    expect(rules('switzerland')).toMatchObject({ wagons: 40, lengths: [1, 2, 3, 4, 5, 6] });
+  });
+
+  it('takes the rules of a custom version as they were set', () => {
+    const custom = rulesOf('custom', { wagons: 35, stations: 2, longestRoute: 7, mostTickets: 3 });
+    const score = scoresOf(game({ blue: { ...state, extraPoints: -5 } }), custom).blue;
+    expect(score).toMatchObject({ stations: 8, longestRoute: 7, mostTickets: 3, extraPoints: -5, total: 43 });
+  });
+});
+
+describe('most completed tickets', () => {
+  it('goes to everyone tied for it, by number and not by points', () => {
+    const players = game({
+      blue: player({}, { tickets: [...done(5, 6), ...failed(20)] }),
+      red: player({}, { tickets: done(9, 10) }),
+      green: player({}, { tickets: done(22) }),
+    });
+    expect(mostTicketsHolders(players)).toEqual(['blue', 'red']);
+    expect(scoresOf(players, rules('usaMega')).green.mostTickets).toBe(0);
+  });
+
+  it('goes to nobody without a completed ticket', () => {
+    expect(mostTicketsHolders(game({ blue: player({}, { tickets: failed(5) }) }))).toEqual([]);
   });
 });
 
 describe('standings', () => {
+  const ranks = (players: Players, version: Version = 'europe') =>
+    standings(players, rules(version)).map((s) => [s.color, s.rank, s.score.total]);
+
   it('leaves out players without any entry', () => {
     expect(hasEntries(player())).toBe(false);
-    expect(standings(game({ red: player({ stationsLeft: 2 }) })).map((s) => s.color)).toEqual(['red']);
+    expect(ranks(game({ red: player({}, { stationsUsed: 1 }) }))).toEqual([['red', 1, 8]]);
   });
 
   it('breaks a tie by completed tickets', () => {
-    const result = standings(
-      game({
-        blue: player({ routes: [0, 0, 0, 0, 1, 0] }), // 15 + 12
-        red: player({ routes: [2, 1, 0, 0, 0, 0], tickets: [{ points: 11, completed: true }] }), // 4 + 11 + 12
-      }),
-    );
-    expect(result.map((s) => [s.color, s.rank, s.score.total])).toEqual([
+    expect(ranks(game({ blue: player({ 6: 1 }), red: player({ 1: 2, 2: 1 }, { tickets: done(11) }) }))).toEqual([
       ['red', 1, 27],
       ['blue', 2, 27],
     ]);
   });
 
-  it('shares the rank when players are level after every tie-break', () => {
-    const result = standings(
-      game({
-        blue: player({ routes: [0, 2, 0, 0, 0, 0], stationsLeft: 2 }), // 4 + 8
-        red: player({ routes: [0, 0, 1, 0, 0, 0], stationsLeft: 2 }), // 4 + 8
-        yellow: player({
-          tickets: [
-            { points: 5, completed: true },
-            { points: 5, completed: false },
-          ],
-        }), // 0 + 12, one completed ticket
-      }),
-    );
-    expect(result.map((s) => [s.color, s.rank])).toEqual([
-      ['yellow', 1],
-      ['blue', 2],
-      ['red', 2],
+  it('then by the fewest stations used', () => {
+    expect(ranks(game({ blue: player({ 1: 1, 3: 1 }, { stationsUsed: 1 }), red: player({ 1: 1 }) }))).toEqual([
+      ['red', 1, 13],
+      ['blue', 2, 13],
     ]);
   });
 
-  it('then breaks it by the fewest stations used', () => {
-    const result = standings(
-      game({
-        blue: player({ routes: [1, 0, 1, 0, 0, 0], stationsLeft: 2 }), // 5 + 8
-        red: player({ routes: [1, 0, 0, 0, 0, 0], stationsLeft: 3 }), // 1 + 12
-      }),
-    );
-    expect(result.map((s) => [s.color, s.rank])).toEqual([
-      ['red', 1],
-      ['blue', 2],
+  it('then by the longest route', () => {
+    expect(ranks(game({ blue: player({ 5: 1 }), red: player({}, { longestRoute: true }) }), 'usa')).toEqual([
+      ['red', 1, 10],
+      ['blue', 2, 10],
+    ]);
+  });
+
+  it('shares the rank when players are level after every tie-break', () => {
+    expect(ranks(game({ blue: player({ 2: 2 }), red: player({ 3: 1 }), green: player({ 1: 1 }) }))).toEqual([
+      ['blue', 1, 16],
+      ['red', 1, 16],
+      ['green', 3, 13],
     ]);
   });
 });

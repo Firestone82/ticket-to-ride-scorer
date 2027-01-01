@@ -10,9 +10,4 @@ button {
   height: 46px;
   border: 1.5px solid var(--ink);
   border-radius: 8px;
-
-  &.confirming {
-    background: var(--ink);
-    color: var(--bg);
-  }
 }

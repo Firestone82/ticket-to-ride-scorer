@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { GameStore } from '../../../core/game-store';
 import { I18n } from '../../../core/i18n';
-import { TOTAL_WAGONS } from '../../../core/scoring';
 
-/** The 45 wagons of the picked player, used and left. */
+/** The wagons of the picked player, used and left. */
 @Component({
   selector: 'app-wagon-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +15,9 @@ export class WagonBar {
 
   /** One entry per wagon: whether it is already on the board. */
   protected readonly wagons = computed(() =>
-    Array.from({ length: TOTAL_WAGONS }, (_, i) => i < TOTAL_WAGONS - this.store.wagonsLeft()),
+    Array.from(
+      { length: this.store.rules().wagons },
+      (_, i) => i < this.store.rules().wagons - this.store.wagonsLeft(),
+    ),
   );
 }

@@ -18,11 +18,14 @@ export class ScoreSummary {
   protected readonly breakdown = computed(() => {
     const score = this.store.score();
     const t = this.i18n.t();
+    const rules = this.store.rules();
     return [
-      { label: t.routes, value: score.routes },
-      { label: t.tickets, value: score.tickets },
-      { label: t.stations, value: score.stations },
-      { label: t.longestRoute, value: score.longestRoute },
-    ];
+      { label: t.routes, value: score.routes, shown: true },
+      { label: t.tickets, value: score.tickets, shown: true },
+      { label: t.stations, value: score.stations, shown: rules.stations > 0 },
+      { label: t.longestRoute, value: score.longestRoute, shown: rules.longestRoute > 0 },
+      { label: t.mostTickets, value: score.mostTickets, shown: rules.mostTickets > 0 },
+      { label: t.extraPoints, value: score.extraPoints, shown: rules.extraPoints },
+    ].filter((part) => part.shown);
   });
 }

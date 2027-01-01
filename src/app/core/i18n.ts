@@ -1,6 +1,7 @@
 import { computed, DOCUMENT, effect, inject, Injectable, signal } from '@angular/core';
 import { PlayerColor } from './scoring';
 import { readStorage, writeStorage } from './storage';
+import { CustomRules, Version } from './versions';
 
 export const LANGUAGES = ['en', 'cs'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -29,6 +30,12 @@ interface Messages {
   stations: string;
   stationsLeft: string;
   stationsHint: string;
+  mostTickets: string;
+  mostTicketsHint: string;
+  mostTicketsHolders: string;
+  mostTicketsNobody: string;
+  extraPoints: string;
+  extraPointsHint: string;
   longestRoute: string;
   longestRouteHint: string;
   longestRouteHolders: string;
@@ -45,11 +52,27 @@ interface Messages {
   markCompleted: string;
   markFailed: string;
   removeTicket: string;
+  countryTicketsHint: string;
   noResults: string;
-  tieHint: string;
+  ties: string;
+  tieTickets: string;
+  tieStations: string;
+  tieLongestRoute: string;
   undo: string;
   newGame: string;
-  confirmNewGame: string;
+  version: string;
+  versions: Record<Version, string>;
+  chooseVersion: string;
+  clearsGame: string;
+  start: string;
+  cancel: string;
+  trains: Plural;
+  infoStations: Plural;
+  infoLongestRoute: string;
+  infoMostTickets: string;
+  infoCustom: string;
+  customRules: Record<keyof CustomRules, string>;
+  customHint: string;
 }
 
 const EN: Messages = {
@@ -68,8 +91,14 @@ const EN: Messages = {
   stations: 'Stations',
   stationsLeft: 'Stations left',
   stationsHint: '4 points for every station you did not build',
+  mostTickets: 'Most tickets',
+  mostTicketsHint: 'Goes to whoever completed the most tickets; counted from the tickets you enter.',
+  mostTicketsHolders: 'Now: {players}',
+  mostTicketsNobody: 'No completed ticket yet',
+  extraPoints: 'Extra points',
+  extraPointsHint: 'Anything else this version scores. Use a minus for a penalty.',
   longestRoute: 'Longest route',
-  longestRouteHint: '10 points; in a tie, mark it for every tied player',
+  longestRouteHint: 'In a tie, mark it for every tied player',
   longestRouteHolders: 'Also marked for: {players}',
   addRoute: 'Add a route of length {n}',
   removeRoute: 'Remove a route of length {n}',
@@ -84,11 +113,40 @@ const EN: Messages = {
   markCompleted: 'Ticket for {n}, not completed. Mark as completed',
   markFailed: 'Ticket for {n}, completed. Mark as not completed',
   removeTicket: 'Remove the ticket for {n}',
+  countryTicketsHint: 'Country tickets: enter the best connection if completed, the lowest value if not.',
   noResults: 'The ranking appears once you enter something for a player.',
-  tieHint: 'Ties: more completed tickets, then fewer stations used, then the longest route.',
+  ties: 'Ties are decided by: {rules}.',
+  tieTickets: 'more completed tickets',
+  tieStations: 'fewer stations used',
+  tieLongestRoute: 'the longest route',
   undo: 'Undo',
   newGame: 'New game',
-  confirmNewGame: 'Clear everything?',
+  version: 'Version',
+  versions: {
+    europe: 'Europe',
+    usa: 'USA',
+    usa1910: 'USA 1910',
+    usaMega: 'USA 1910 Mega',
+    nordic: 'Nordic Countries',
+    switzerland: 'Switzerland',
+    custom: 'Custom',
+  },
+  chooseVersion: 'Which version are you playing?',
+  clearsGame: 'Starting clears the current game. Undo brings it back.',
+  start: 'Start new game',
+  cancel: 'Cancel',
+  trains: { one: '{n} train', other: '{n} trains' },
+  infoStations: { one: '{n} station', other: '{n} stations' },
+  infoLongestRoute: 'longest route +{n}',
+  infoMostTickets: 'most tickets +{n}',
+  infoCustom: 'any other map, set it up yourself',
+  customRules: {
+    wagons: 'Trains per player',
+    stations: 'Stations per player',
+    longestRoute: 'Longest route bonus',
+    mostTickets: 'Most tickets bonus',
+  },
+  customHint: 'Use 0 for what the version does not have.',
 };
 
 const CS: Messages = {
@@ -107,8 +165,14 @@ const CS: Messages = {
   stations: 'Stanice',
   stationsLeft: 'Zbývající stanice',
   stationsHint: '4 body za každou nepostavenou stanici',
+  mostTickets: 'Nejvíc jízdenek',
+  mostTicketsHint: 'Dostane hráč s nejvíc splněnými jízdenkami, počítá se ze zadaných jízdenek.',
+  mostTicketsHolders: 'Teď: {players}',
+  mostTicketsNobody: 'Zatím žádná splněná jízdenka',
+  extraPoints: 'Body navíc',
+  extraPointsHint: 'Cokoli dalšího, co se v téhle verzi počítá. Postih zadej s minusem.',
   longestRoute: 'Nejdelší trasa',
-  longestRouteHint: '10 bodů, při shodě ji označ u všech hráčů',
+  longestRouteHint: 'Při shodě ji označ u všech hráčů',
   longestRouteHolders: 'Označená je i u: {players}',
   addRoute: 'Přidat trať délky {n}',
   removeRoute: 'Ubrat trať délky {n}',
@@ -123,11 +187,40 @@ const CS: Messages = {
   markCompleted: 'Jízdenka za {n}, nesplněná. Označit jako splněnou',
   markFailed: 'Jízdenka za {n}, splněná. Označit jako nesplněnou',
   removeTicket: 'Odebrat jízdenku za {n}',
+  countryTicketsHint: 'Jízdenky do zemí: splněnou zadej za nejlepší spojení, nesplněnou za nejnižší hodnotu.',
   noResults: 'Pořadí se objeví, jakmile u některého hráče něco zadáš.',
-  tieHint: 'Při shodě rozhoduje víc splněných jízdenek, pak méně použitých stanic a nakonec nejdelší trasa.',
+  ties: 'Při shodě rozhoduje: {rules}.',
+  tieTickets: 'víc splněných jízdenek',
+  tieStations: 'méně použitých stanic',
+  tieLongestRoute: 'nejdelší trasa',
   undo: 'Zpět',
   newGame: 'Nová hra',
-  confirmNewGame: 'Opravdu smazat vše?',
+  version: 'Verze',
+  versions: {
+    europe: 'Evropa',
+    usa: 'USA',
+    usa1910: 'USA 1910',
+    usaMega: 'USA 1910 Mega',
+    nordic: 'Severské země',
+    switzerland: 'Švýcarsko',
+    custom: 'Vlastní',
+  },
+  chooseVersion: 'Kterou verzi hrajete?',
+  clearsGame: 'Nová hra smaže tu rozehranou. Tlačítkem Zpět ji vrátíš.',
+  start: 'Začít novou hru',
+  cancel: 'Zrušit',
+  trains: { one: '{n} vagónek', few: '{n} vagónky', other: '{n} vagónků' },
+  infoStations: { one: '{n} stanice', few: '{n} stanice', other: '{n} stanic' },
+  infoLongestRoute: 'nejdelší trasa +{n}',
+  infoMostTickets: 'nejvíc jízdenek +{n}',
+  infoCustom: 'jakákoli jiná mapa, nastavíš si ji',
+  customRules: {
+    wagons: 'Vagónků na hráče',
+    stations: 'Stanic na hráče',
+    longestRoute: 'Bonus za nejdelší trasu',
+    mostTickets: 'Bonus za nejvíc jízdenek',
+  },
+  customHint: 'Co ve verzi není, nech na 0.',
 };
 
 const MESSAGES: Record<Language, Messages> = { en: EN, cs: CS };

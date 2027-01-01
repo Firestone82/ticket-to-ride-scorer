@@ -1,9 +1,9 @@
-@for (route of routes; track route.length; let i = $index) {
+@for (route of routes(); track route.length) {
   <app-route-row
     [route]="route"
-    [count]="store.player().routes[i]"
+    [count]="store.player().routes[route.length - 1]"
     [disabled]="route.length > store.wagonsLeft()"
-    (add)="store.addRoute(i)"
-    (remove)="store.removeRoute(i)"
+    (add)="store.addRoute(route.length)"
+    (remove)="store.removeRoute(route.length)"
   />
 }

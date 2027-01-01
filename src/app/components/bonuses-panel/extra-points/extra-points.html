@@ -1,0 +1,14 @@
+<div class="field">
+  <label for="extra-points">{{ t().extraPoints }}</label>
+  <input
+    #field
+    id="extra-points"
+    type="number"
+    step="1"
+    [min]="-limit"
+    [max]="limit"
+    [value]="points()"
+    (change)="change(field)"
+  />
+</div>
+<p class="hint">{{ t().extraPointsHint }}</p>

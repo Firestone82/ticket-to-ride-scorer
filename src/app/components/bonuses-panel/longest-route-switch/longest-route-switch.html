@@ -6,7 +6,7 @@
   (click)="store.toggleLongestRoute()"
 >
   <span>{{ t().longestRoute }}</span>
-  <b>+{{ bonus }}</b>
+  <b>+{{ store.rules().longestRoute }}</b>
   <i aria-hidden="true"></i>
 </button>
 <p class="hint">{{ t().longestRouteHint }}</p>

@@ -1,0 +1,25 @@
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--wagon);
+}
+
+small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}

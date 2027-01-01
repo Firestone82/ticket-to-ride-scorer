@@ -1,6 +1,9 @@
 <app-ticket-side-switch [tickets]="store.player().tickets" [(completed)]="addCompleted" />
 <app-ticket-values (picked)="add($event)" />
 <app-ticket-other-value (picked)="add($event)" />
+@if (store.rules().countryTickets) {
+  <p class="hint">{{ t().countryTicketsHint }}</p>
+}
 @if (store.player().tickets.length) {
   <app-ticket-list
     [tickets]="store.player().tickets"

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, linkedSignal } from '@angular/core';
 import { GameStore } from '../../core/game-store';
 import { I18n } from '../../core/i18n';
 import { TicketList } from './ticket-list/ticket-list';
@@ -18,8 +18,8 @@ export class TicketsPanel {
   protected readonly store = inject(GameStore);
   protected readonly t = inject(I18n).t;
 
-  /** Which side newly added tickets go to. */
-  protected readonly addCompleted = signal(true);
+  /** Which side newly added tickets go to; back to completed for the next player. */
+  protected readonly addCompleted = linkedSignal({ source: this.store.turn, computation: () => true });
 
   protected add(points: number): void {
     this.store.addTicket(points, this.addCompleted());

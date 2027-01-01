@@ -1,2 +1,16 @@
-<app-stations-picker [count]="store.player().stationsLeft" (picked)="store.setStationsLeft($event)" />
-<app-longest-route-switch />
+@if (store.rules().stations; as stations) {
+  <app-stations-picker
+    [total]="stations"
+    [count]="stations - store.player().stationsUsed"
+    (picked)="store.setStationsLeft($event)"
+  />
+}
+@if (store.rules().longestRoute) {
+  <app-longest-route-switch />
+}
+@if (store.rules().mostTickets) {
+  <app-most-tickets />
+}
+@if (store.rules().extraPoints) {
+  <app-extra-points [points]="store.player().extraPoints" (changed)="store.setExtraPoints($event)" />
+}

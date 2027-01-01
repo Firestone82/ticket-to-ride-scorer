@@ -11,9 +11,8 @@
   <p class="hint">
     <span>{{ t().routes }} {{ points(score.routes) }}</span>
     <span>{{ t().tickets }} {{ points(score.tickets, true) }}</span>
-    <span>{{ t().stations }} {{ points(score.stations, true) }}</span>
-    @if (score.longestRoute) {
-      <span>{{ t().longestRoute }} {{ points(score.longestRoute, true) }}</span>
+    @for (bonus of bonuses(); track bonus.label) {
+      <span>{{ bonus.label }} {{ points(bonus.value, true) }}</span>
     }
   </p>
 </div>
